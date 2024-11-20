@@ -4,8 +4,10 @@ Projeto **RideMate**
 
 Feito por
 
-Grupo 19
+Grupo 19 
+
 8200098 - João Guerra
+
 8200102 - Miguel Barbosa
 
 
