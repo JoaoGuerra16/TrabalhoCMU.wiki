@@ -366,7 +366,7 @@ suspend fun insertUser(user: User) {
 ```
 Com estas funções, conseguimos garantir que os dados do utilizador sejam guardados localmente..
 
-####4.3 Firebase
+#### 4.3 Firebase
 Utilizamos o firebase para a autenticação de utilizadores e armazenamento remoto de dados. O Firebase Authentication é utilizado para autenticar os utilizadores, permitindo o login com email e palavara passe ou com contas do Google. Além disso, o Firebase Firestore é usado para armazenar dados dos utilizadores na nuvem, assegurando que as informações sejam sincronizadas entre dispositivos
 
 A classe AuthRepository é responsável pela comunicação com o Firebase, realizando as operações de login e registo de utilizadores. Aqui estão os principais fluxos:
@@ -408,7 +408,7 @@ userRef.set(user).await()
 A integração com o Firebase permite que os dados dos utilizadores sejam guardados na nuvem, enquanto o Room garante que as informações sejam armazenadas localmente.
 ```
 
-####4.4 Suporte a Múltiplos Idiomas
+#### 4.4 Suporte a Múltiplos Idiomas
 A aplicação tem suporte a múltiplos idiomas, permitindo que os utilizadores escolham a língua de sua preferência. A troca de idioma é controlada através de SharedPreferences e alterações no Locale da aplicação, assegurando que o idioma preferido seja mantido entre sessões e aplicado corretamente.
 
 
