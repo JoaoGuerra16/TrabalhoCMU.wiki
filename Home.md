@@ -296,9 +296,9 @@ A página “Settings” permite habilitar ou desabilitar notificações e alter
 A nossa aplicação utiliza Jetpack Compose para a construção da interface de utilizador (UI). O Jetpack Compose facilita a criação de interfaces de uma forma declarativa e reativa, permitindo que a UI seja construída de forma mais simples e intuitiva.
 
 4.1.1 **Composição e Estrutura da Navegação**  
-ara gerir a navegação entre as várias telas da aplicação, utilizamos os componentes do Jetpack Compose, como o NavHost, composable, Scaffold e ModalNavigationDrawer. Estes componentes ajudam a criar uma navegação fluída e eficiente entre as telas.
+Para controlar a navegação entre os varios ecrãs da aplicação, utilizamos os componentes do Jetpack Compose, como o NavHost, composable, Scaffold e ModalNavigationDrawer..
 
-   **NavHost**: O NavHost é responsável por gerir a navegação entre as várias telas da aplicação. Ele mapeia as rotas e associa cada uma delas a um componente específico. A navegação entre as telas é feita através do composable, que garante que a mudança de tela seja feita de forma eficiente e estruturada.
+   **NavHost**: O NavHost é responsável por controlar a navegação entre os vários ecrãs da aplicação. Ele mapeia as rotas e associa cada uma delas a um componente específico. A navegação entre os ecrãs é feita através do composable, que garante que a mudança do ecrã seja feita de forma eficiente.
 
    Exemplo de uso do `NavHost`:
 
@@ -310,7 +310,7 @@ ara gerir a navegação entre as várias telas da aplicação, utilizamos os com
    }
 ```
 
-Scaffold:  O Scaffold é utilizado para manter uma estrutura consistente de layout em todas as telas. Ele permite adicionar componentes como a barra de navegação (top bar), o menu lateral (drawer) e a área de conteúdo da tela. Com o Scaffold, conseguimos criar uma estrutura clara e organizada em toda a aplicação.
+Scaffold:  O Scaffold foi utilizado para manter uma estrutura consistente de layout em todas as telas. Ele permitiu adicionar componentes como a barra de navegação (top bar), o menu lateral (drawer) e a área de conteúdo do ecrã. Com o Scaffold.
 
 Exemplo de uso do Scaffold:
  ```kotlin
@@ -319,7 +319,7 @@ Scaffold(
     content = { padding -> /* Conteúdo da tela */ }
 )
 ```
-ModalNavigationDrawer: O ModalNavigationDrawer é usado para criar um menu lateral (sidebar) onde o utilizador pode navegar entre as várias telas, como o perfil, as definições, ou procurar viagens. O estado do menu é controlado pelo DrawerState, permitindo que o menu seja aberto e fechado de forma intuitiva.
+ModalNavigationDrawer: O ModalNavigationDrawer é usado para criar um menu lateral (sidebar) onde o utilizador pode navegar entre os ecrãs, como o perfil, as definições, ou procurar viagens. O estado do menu é controlado pelo DrawerState, permitindo que o menu seja aberto e fechado de forma intuitiva.
 
 Exemplo de uso do Drawer:
   ```kotlin
@@ -334,25 +334,21 @@ ModalNavigationDrawer(
 }
 ```
 4.1.2 Gestão da Navegação
-A navegação entre as telas da aplicação é gerida pela função MainNavGraph, que mapeia as rotas e associa cada uma delas ao respetivo componente. Utilizamos o NavController para navegar entre as telas, como as de Login, Perfil, Definições e Encontrar Viagens.
+A navegação entre ecrãs da aplicação é controlado pela função MainNavGraph, que mapeia as rotas e associa cada uma delas ao respetivo componente. Utilizamos o NavController para navegar entre os ecrãs, como as de Login, Perfil, Definições e Encontrar Viagens.
 
 
 4.1.3 Organização do Layout e Interação com o Utilizador
-Cada tela da aplicação foi desenhada de forma modular, usando os componentes principais do Jetpack Compose para organizar o layout e facilitar a interação do utilizador. Componentes como o Text são usados para exibir informações, títulos e descrições, enquanto os componentes Button, IconButton e Image permitem criar ações interativas, como a navegação entre as telas e a personalização do perfil.
+Cada ecrã da aplicação usa componentes principais do Jetpack Compose para organizar o layout e facilitar a interação do utilizador. Componentes como o Text que são usados para exibir informações, títulos e descrições, enquanto os componentes Button, IconButton e Image permitem criar ações interativas, como a navegação entre os ecrãs e a personalização do perfil.
 
-Além disso, utilizámos os componentes Row e Column para organizar os elementos na tela, permitindo dispor os itens de forma vertical ou horizontal, dependendo das necessidades. O modificador Spacer foi usado para criar espaços entre os componentes, melhorando a legibilidade e a estética das telas.
+Além disso, utilizámos os componentes Row e Column para organizar os elementos no ecrã, permitindo dispor os itens de forma vertical ou horizontal, dependendo das necessidades. O modificador Spacer foi usado para criar espaços entre os componentes.
 
-4.1.4 Acessibilidade e Personalização
-Durante o desenvolvimento, a personalização da UI foi uma das prioridades. Optámos por usar fontes personalizadas e ícones adaptados para criar uma experiência visual mais agradável e intuitiva. A tipografia foi ajustada com fontes como o Poppins, e escolhemos ícones simples e eficazes para garantir uma interface fácil de navegar.
 
-Além disso, para melhorar a usabilidade e a acessibilidade, as interações foram pensadas para serem simples e diretas. Implementámos feedback visual imediato quando o utilizador interage com os componentes, como botões ou campos de entrada, para garantir uma experiência de utilizador mais fluida.
-
-4.2 Gestão de Dados Locais com Room
-A aplicação utiliza o Room para armazenar dados localmente no dispositivo, garantindo que os utilizadores possam aceder às informações rapidamente, mesmo sem uma ligação à internet. O Room é utilizado para persistir os dados dos utilizadores de forma organizada e segura, usando a base de dados SQLite de maneira simplificada.
+####4.2 Room
+Usamos o Room para armazenar dados localmente no dispositivo, garantindo que se possam aceder às informações rapidamente, mesmo sem uma ligação à internet.
 
 A classe User é definida como uma entidade do Room, representando a tabela user_table na base de dados. Esta tabela armazena informações como nome, email, idade, entre outros dados pessoais dos utilizadores.
 
-Para interagir com o banco de dados local, usamos a classe AuthRepository, que define funções para inserir e buscar utilizadores no banco de dados do Room. Estas operações são feitas de forma assíncrona, o que garante que o acesso ao banco de dados não bloqueie a interface do utilizador. Exemplos:
+Para interagir com a base de dados local, usamos a classe AuthRepository, que define funções para inserir e procurar utilizadores na base dados do Room. 
 
 Função getUserByEmail: Recupera um utilizador da base de dados local através do seu email.
  ```kotlin
@@ -368,15 +364,15 @@ suspend fun insertUser(user: User) {
     db.userDao().insertUser(user)
 }
 ```
-Com estas funções, conseguimos garantir que os dados do utilizador sejam guardados localmente, permitindo que o utilizador tenha acesso às suas informações mesmo sem estar online.
+Com estas funções, conseguimos garantir que os dados do utilizador sejam guardados localmente..
 
-4.3 Gestão de Dados Remotos com Firebase
-Para a autenticação de utilizadores e armazenamento remoto de dados, a aplicação utiliza o Firebase. O Firebase Authentication é utilizado para autenticar os utilizadores, permitindo o login com email e senha ou com contas do Google. Além disso, o Firebase Firestore é usado para armazenar dados dos utilizadores na nuvem, assegurando que as informações sejam sincronizadas entre dispositivos
+####4.3 Firebase
+Utilizamos o firebase para a autenticação de utilizadores e armazenamento remoto de dados. O Firebase Authentication é utilizado para autenticar os utilizadores, permitindo o login com email e palavara passe ou com contas do Google. Além disso, o Firebase Firestore é usado para armazenar dados dos utilizadores na nuvem, assegurando que as informações sejam sincronizadas entre dispositivos
 
 A classe AuthRepository é responsável pela comunicação com o Firebase, realizando as operações de login e registo de utilizadores. Aqui estão os principais fluxos:
 
 Autenticação com Firebase
-Função loginUser: Realiza o login de um utilizador utilizando o email e a senha através do Firebase Authentication. Se o login for bem-sucedido, o utilizador fica autenticado e pode aceder à aplicação.
+Função loginUser: Realiza o login de um utilizador utilizando o email e a palavra passe através do Firebase Authentication. Se o login for bem-sucedido, o utilizador fica autenticado e pode aceder à aplicação.
 ```kotlin
 
 suspend fun loginUser(email: String, password: String): Boolean {
@@ -409,8 +405,52 @@ Função saveUserToFirestore: Após o registo do utilizador, os seus dados são 
 
 val userRef = firestore.collection("users").document(userId)
 userRef.set(user).await()
-A integração com o Firebase permite que os dados dos utilizadores sejam guardados na nuvem, enquanto o Room garante que as informações sejam armazenadas localmente, proporcionando uma experiência de utilizador fluida e eficiente, com dados acessíveis a qualquer momento.
+A integração com o Firebase permite que os dados dos utilizadores sejam guardados na nuvem, enquanto o Room garante que as informações sejam armazenadas localmente.
 ```
+
+####4.4 Suporte a Múltiplos Idiomas
+A aplicação tem suporte a múltiplos idiomas, permitindo que os utilizadores escolham a língua de sua preferência. A troca de idioma é controlada através de SharedPreferences e alterações no Locale da aplicação, assegurando que o idioma preferido seja mantido entre sessões e aplicado corretamente.
+
+
+Gestão do Idioma:
+Armazenamento e Recuperação do Idioma: O idioma selecionado pelo utilizador é guardado nas SharedPreferences, garantindo que a escolha seja persistida entre reinícios da aplicação. A classe LanguageViewModel é responsável por gerir essa lógica, armazenando e recuperando o idioma em cada execução.
+
+Alteração Dinâmica do Idioma: Quando o utilizador escolhe um novo idioma, a função changeLanguage é chamada. Esta função ajusta o Locale da aplicação, garantindo que os textos da interface sejam exibidos no idioma selecionado. O código responsável por alterar o idioma é o seguinte:
+```kotlin
+fun changeLanguage(language: String) {
+    _selectedLanguage.value = language
+    saveLanguageToPrefs(language) // Guarda o idioma nas preferências
+    val locale = when (language) {
+        "English" -> Locale("en")
+        "Português" -> Locale("pt")
+        else -> Locale("en") // Idioma padrão
+    }
+    Locale.setDefault(locale)
+
+    val config = context.resources.configuration
+    config.locale = locale
+    context.resources.updateConfiguration(config, context.resources.displayMetrics)
+}
+```
+Aplicação do Idioma na Inicialização: Ao iniciar a aplicação, o idioma previamente selecionado é recuperado e aplicado automaticamente. Este processo é feito através da função setAppLanguage na MainActivity, onde o idioma armazenado é lido e o Locale é ajustado conforme necessário.
+```kotlin
+private fun setAppLanguage() {
+    val savedLanguage = sharedPreferences.getString("selected_language", "English") ?: "English"
+    val locale = when (savedLanguage) {
+        "English" -> Locale("en")
+        "Português" -> Locale("pt")
+        else -> Locale("en")
+    }
+    Locale.setDefault(locale)
+    val config = resources.configuration
+    config.setLocale(locale)
+    resources.updateConfiguration(config, resources.displayMetrics)
+}
+```
+
+Arquivos de Traduções: Para cada idioma suportado, existem arquivos strings.xml específicos, que contêm as traduções dos textos utilizados na interface. 
+
+### Links importantes
 ### Links importantes
 
 - [Github](https://github.com/JoaoGuerra16/TrabalhoCMU/tree/Development)
