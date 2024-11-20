@@ -343,7 +343,7 @@ Cada ecrã da aplicação usa componentes principais do Jetpack Compose para org
 Além disso, utilizámos os componentes Row e Column para organizar os elementos no ecrã, permitindo dispor os itens de forma vertical ou horizontal, dependendo das necessidades. O modificador Spacer foi usado para criar espaços entre os componentes.
 
 
-####4.2 Room
+#### 4.2 Room
 Usamos o Room para armazenar dados localmente no dispositivo, garantindo que se possam aceder às informações rapidamente, mesmo sem uma ligação à internet.
 
 A classe User é definida como uma entidade do Room, representando a tabela user_table na base de dados. Esta tabela armazena informações como nome, email, idade, entre outros dados pessoais dos utilizadores.
