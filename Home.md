@@ -477,6 +477,147 @@ private fun setAppLanguage() {
 
 Arquivos de Traduções: Para cada idioma suportado, existem arquivos strings.xml específicos, que contêm as traduções dos textos utilizados na interface. 
 
+#### 4.5 Retrofit
+
+### Configuração do Retrofit
+O Retrofit foi configurado para facilitar a comunicação com a API do Google Maps. Foi implementado um singleton chamado RetrofitInstance, que define a URL base da API (https://maps.googleapis.com/) e utiliza o conversor Gson para processar respostas no formato JSON. A interface GoogleDirectionsApi mapeia os endpoints necessários:
+
+getCoordinates: Converte endereços em coordenadas geográficas.
+getDirections: Obtém rotas entre dois pontos.
+
+```kotlin
+object RetrofitInstance {
+    private const val BASE_URL = "https://maps.googleapis.com/"
+    val api: GoogleDirectionsApi by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(GoogleDirectionsApi::class.java)
+    }
+}
+
+```
+
+### Conversao dos endereços para coordenadas
+
+Utilizando o endpoint getCoordinates, foi implementado o método getLatLngFromAddress, que recebe um endereço, faz a requisição para a API, e retorna as coordenadas (latitude e longitude). Isso é essencial para localizar pontos no mapa.
+
+```kotlin
+suspend fun getLatLngFromAddress(address: String, context: Context): Pair<Double, Double>? {
+    val response = RetrofitInstance.api.getCoordinates(
+        address = address,
+        apiKey = context.getString(R.string.google_maps_key)
+    )
+    return Pair(response.results[0].geometry.location.lat, response.results[0].geometry.location.lng)
+}
+```
+### Exibição de rotas no mapa
+
+A funcionalidade principal é buscar e exibir rotas entre dois pontos no Google Maps. O método fetchAndDisplayRoute utiliza o endpoint getDirections para obter os pontos da rota (em formato polilinha) e exibe no mapa:
+
+Busca origem e destino: Primeiro, os endereços são convertidos em coordenadas.
+
+Desenho da rota: A rota é decodificada e exibida no mapa com marcadores nos pontos inicial e final.
+
+Ajuste da câmera: O mapa é centralizado para mostrar toda a rota.
+```kotlin
+suspend fun fetchAndDisplayRoute(
+    googleMap: GoogleMap,
+    origin: String,
+    destination: String,
+    context: Context
+) {
+    val originLatLng = getLatLngFromAddress(origin, context)
+    val destinationLatLng = getLatLngFromAddress(destination, context)
+    val response = RetrofitInstance.api.getDirections(
+        origin = "${originLatLng.first},${originLatLng.second}",
+        destination = "${destinationLatLng.first},${destinationLatLng.second}",
+        apiKey = context.getString(R.string.google_maps_key)
+    )
+    val polylinePoints = PolyUtil.decode(response.routes[0].overview_polyline.points)
+    googleMap.addPolyline(PolylineOptions().addAll(polylinePoints).width(10f).color(Color.BLUE))
+}
+
+```
+
+### Data Class
+
+Foram criadas classes de dados para mapear as respostas JSON da API, como GeocodingResponse para coordenadas e DirectionsResponse para as rotas. Essas classes permitem interpretar facilmente os resultados retornados pela API.
+
+#### 4.6 Notificao 
+As notificações foram configuradas para informar o usuário sobre eventos importantes. Foi utilizada a biblioteca NotificationCompat para criar notificações compatíveis com várias versões do Android.
+Foi adicionado a permissão POST_NOTIFICATIONS no arquivo AndroidManifest.xml, garantindo a exibição de notificações.
+
+### Criação de Notificações
+Foi implementado o método sendNotification para criar notificações com título, mensagem e ícone. Em dispositivos com Android 8.0 (Oreo) ou superior, configuramos um canal de notificação obrigatório através do método createNotificationChannel.
+
+```kotlin
+fun sendNotification(context: Context, title: String, message: String) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+    ) return
+
+    val builder = NotificationCompat.Builder(context, "1001")
+        .setSmallIcon(android.R.drawable.ic_dialog_info)
+        .setContentTitle(title)
+        .setContentText(message)
+        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+        .setAutoCancel(true)
+
+    NotificationManagerCompat.from(context).notify(1001, builder.build())
+}
+```
+
+#### 4.7 Sensor Luminosidade
+
+Para gerir a luminosidade da tela de acordo com o nível da bateria, implementamos um ajuste automático utilizando permissões do sistema e BroadcastReceiver.
+
+Para alterar a luminosidade, é necessária a permissão WRITE_SETTINGS. Essa permissão deve ser solicitada manualmente ao usuário. No arquivo AndroidManifest.xml, adicionamos:
+
+<uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
+### Ajuste da Luminosidade
+O método adjustBrightness altera a luminosidade da tela:
+
+Verifica se a permissão WRITE_SETTINGS foi concedida com Settings.System.canWrite(context).
+Ajusta o brilho para um valor entre 0 e 255 usando Settings.System.putInt.
+
+```kotlin
+fun adjustBrightness(context: Context, brightness: Int) {
+    if (Settings.System.canWrite(context)) {
+        val brightnessValue = brightness.coerceIn(0, 255)
+        Settings.System.putInt(
+            context.contentResolver,
+            Settings.System.SCREEN_BRIGHTNESS,
+            brightnessValue
+        )
+        Log.d("Brightness", "Brilho ajustado para: $brightnessValue")
+    } else {
+        Log.e("Brightness", "Permissão WRITE_SETTINGS não concedida.")
+    }
+}
+```
+
+### Monitoramento da Bateria
+A classe BatteryReceiver utiliza um BroadcastReceiver para monitorar o nível da bateria:
+
+onReceive: Obtém o percentual da bateria e, se estiver abaixo de 15%, ajusta o brilho para um valor baixo (ex: 50). Caso contrário, restaura para um valor normal (ex: 150).
+```kotlin
+class BatteryReceiver(private val context: Context) : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+        val batteryPct = level / scale.toFloat() * 100
+
+        if (batteryPct <= 15) {
+            adjustBrightness(context, 50) // Brilho baixo
+        } else {
+            adjustBrightness(context, 150) // Brilho normal
+        }
+    }
+}
+```
 ### Links importantes
 ### Links importantes
 
