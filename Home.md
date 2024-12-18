@@ -10,8 +10,6 @@ Grupo 19
 
 8200102 - Miguel Barbosa
 
-
-
 ### Introdução
 
 Este trabalho foi realizado no âmbito da unidade curricular de Computação Móvel e Ubíqua (CMU) e tem como principal objetivo integrar os conhecimentos adquiridos ao longo do semestre. O projeto "RideMate" visa a implementação de uma aplicação Android voltada para a gestão e organização de boleias. A aplicação permite aos utilizadores criar, visualizar e participar em boleias com base em vários critérios, como local de partida, destino e disponibilidade de lugares.
@@ -222,72 +220,99 @@ Em termos funcionais, a aplicação permite ao utilizador criar e editar boleias
  *1. Página Inicial*
 
 Quando o utilizador inicia a aplicação vai encontrar a página inicial onde poderá escolher entre fazer a autenticação ou registar a sua conta.
-
+![image](https://github.com/user-attachments/assets/09a7c524-2d33-458d-9317-eb70a6b73be1)
 
  *2. Registo*
 
 Para usufruir da aplicação, o utilizador deve de se registar na mesma. Para o efeito, são
 pedidos os campos nome, nome de utilizador, email, idade, gênero, número de telemóvel, password e confirmar password.
 	
+![image](https://github.com/user-attachments/assets/b2b4664f-d2dd-4e37-a117-0006807070a4)
 
 *3. Login*
 
 Para entrar na aplicação, o utilizador deve inicar sessão na mesma, para isso deve fornecer o email e password que usou para criar a sua conta.
 
+![image](https://github.com/user-attachments/assets/5571d871-ffbb-42f9-bfa2-d8c7e6191e41)
 
 
  *4. Perfil*
 
 O utilizador poderá visualizar os seus dados pessoais, selecionando a opção “Perfil”.
 
+![image](https://github.com/user-attachments/assets/fe05d897-4acb-4fb8-92de-42653f85c141)
+
 
  *5. My Rides*
 
 
-A página MyRides da aplicação exibe uma lista de viagens disponíveis para o utilizador, com detalhes como origem, destino, horários de partida e chegada, lugares disponíveis e data. O utilizador pode filtrar as viagens com base na data selecionada, utilizando um DatePickerDialog. Além disso, há a opção de adicionar uma nova boleia com um botão no canto superior direito, que leva o utilizador à tela de criação de viagem. Para cada viagem, são apresentados os detalhes e, se o usuário estiver a oferecer a viagem, há a possibilidade de cancelá-la, acionando um diálogo de confirmação. A interface é projetada para ser intuitiva e responsiva, permitindo uma navegação fluida entre as opções.
+A página MyRides da aplicação apresenta uma lista das viagens do utilizador, distinguindo entre as boleias em que ele é o condutor e aquelas em que participa como passageiro. Quando o utilizador é o condutor, pode visualizar os detalhes da boleia para iniciar a viagem ou cancelá-la, consultar os pedidos de outros utilizadores para se juntarem à boleia e gerir os participantes, incluindo a possibilidade de os remover. Nas boleias onde é passageiro, o utilizador pode ver os detalhes da viagem ou optar por sair da mesma. No canto superior direito, há um botão para adicionar uma nova boleia, que direciona o utilizador para a página de criação de viagem.
+
+![MyRides](https://github.com/user-attachments/assets/cafb0c54-ec8c-4fce-972e-8ffa03c6d8d4)
 
 
  *6. Create a Ride*
 
+A página CreateRide foi concebida para permitir ao utilizador criar uma nova boleia, preenchendo informações essenciais sobre o trajeto. Inclui campos editáveis para o ponto de partida, destino, data de partida, hora de chegada prevista e número de lugares disponíveis. Adicionalmente, dispõe de opções com caixas de seleção (checkboxes) para indicar se são permitidos animais, bagagens ou fumar durante a viagem. Para enriquecer a experiência do utilizador, a página apresenta um mapa, que oferece uma visão clara da rota entre o ponto de partida e o destino final.
 
-A página CreateRide foi desenvolvida com o objetivo de permitir ao utilizador criar uma nova boleia, inserindo informações essenciais sobre o trajeto. Ela é composta por campos editáveis para o ponto de partida, destino final, data de partida, chegada prevista e número de lugares disponíveis. Além disso, inclui opções para selecionar se são permitidos animais, bagagens ou fumar durante a viagem, através de checkboxes. Para melhorar a experiência do utilizador, a tela também exibe uma imagem de mapa, proporcionando uma visão adicional do contexto da viagem.
-
-
- *7. My Rides - Giving a Ride*
+![Screenshot_11](https://github.com/user-attachments/assets/22fd9561-0dda-4edd-9040-05b1cf0b9569)
 
 
-Esta tela aparece quando um utilizador clica numa boleia em que ele é o condutor, o utilizador pode visualizar informações como o ponto de partida, destino, data de partida, data prevista de chegada e lugares disponíveis. O utilizador pode ver os pedidos de outros utilizadores para serem passageiros e aceitar/recusar, quando chegar o momento o condutor pode começar a boleia e dar-la como terminada.
+ *7. My Rides - ManageRequests*
 
 
+Esta tela permite ao condutor visualizar os pedidos de outros utilizadores para se juntarem à sua boleia. Para cada pedido, é indicado se o utilizador pretende seguir a rota padrão ou optar por um ponto de pickup e dropoff diferente. O condutor pode então aceitar ou recusar os pedidos; caso aceite, o utilizador é adicionado à sua boleia.
 
- *8. My Rides - Taking a Ride*
+![ManageRequests](https://github.com/user-attachments/assets/95be00e9-e350-4b88-8d3b-2a77a10f5521)
 
-Esta tela aparece quando um utilizador clica numa boleia em que enviou pedido para ser um passageito, o utilizador pode visualizar informações como o ponto de partida, destino, data de partida, data prevista de chegada e lugares disponíveis. O utilizador pode o estado do pedido sabendo quando foi aceitado.
+ *8. My Rides - Travelers*
+
+Esta tela é apresentada quando existem utilizadores na boleia do condutor. Aqui, o condutor pode visualizar os detalhes de cada utilizador, incluindo o seu email e os respetivos pontos de pickup e dropoff. Caso seja necessário, o condutor tem a opção de remover um utilizador da boleia.
+
+![GerirPassageiros](https://github.com/user-attachments/assets/92d6906d-d2d3-4050-928e-47cc2f8b7e02)
 
 
  *9. Find a Ride*
 
+A página Find Rides foi criada para permitir ao utilizador pesquisar boleias disponíveis e consultar os seus detalhes. Nessa página, o utilizador pode explorar informações sobre cada viagem e, caso esteja interessado, enviar um pedido para se juntar à boleia.
 
-A página “Find Rides” foi projetada para permitir ao utilizador pesquisar viagens disponíveis e visualizar os detalhes dessas viagens. A interface exibe um DatePickerDialog para facilitar a escolha do dia da viagem, quando uma data é escolhida, as viagens são filtradas para mostrar apenas aquelas que correspondem à data selecionada, e se nenhuma viagem estiver disponível, uma mensagem de alerta é exibida. Para cada viagem disponível, o usuário pode visualizar informações como o ponto de partida, destino, número de lugares disponíveis, horário de partida, horário de chegada e data.
+![Screenshot_5](https://github.com/user-attachments/assets/e6d76906-0d20-4b90-b4ae-f1bf5b312281)
+
+*10. Request Ride*
+
+Este ecrã é apresentado quando o utilizador, na página Find Rides, seleciona a opção para pedir uma boleia. Nele, são exibidos os detalhes da viagem específica e um mapa com a rota entre o ponto de partida e o destino. O utilizador pode escolher se deseja seguir a rota normal definida pelo condutor ou uma rota diferente. Caso opte por uma rota diferente, ele pode especificar os pontos de pickup e dropoff diretamente no mapa, bastando clicar nos locais desejados, onde surgem dois marcadores: um para o ponto de pickup e outro para o dropoff.
+
+![Screenshot_9](https://github.com/user-attachments/assets/044ccf35-1a0e-4c15-93b0-ff78b7b3adeb)
+
+*11. Ride Details*
+
+ página Ride Details apresenta os detalhes de uma boleia específica, incluindo o ponto de partida, o ponto de chegada e a lista de utilizadores que participam na boleia.
+
+![Screenshot_6](https://github.com/user-attachments/assets/f9248651-0814-4998-bf99-23e4bab6d9ae)
 
 
-*10. Ride Details*
+
+ *12. Ride’s History*
+
+ A página Ride’s History apresenta o histórico de todas as boleias concluídas, tanto aquelas em que o utilizador participou como condutor, como as em que esteve na posição de passageiro.
+
+![Screenshot_7](https://github.com/user-attachments/assets/d34efc5d-540d-46d5-b700-f5c6411205e2)
+
+ *14. Rate User*
+
+Quando uma boleia é finalizada, na página de histórico, o utilizador tem a opção de avaliar outro participante clicando no botão Rate User. Este botão redireciona para um ecrã onde é possível atribuir uma classificação entre 0 a 5 estrelas. Após a avaliação, o perfil do condutor é atualizado com a nova classificação.
+
+![Screenshot_10](https://github.com/user-attachments/assets/3a452d52-4840-4ded-8861-a3f473f168b2)
 
 
-A página “Ride Details” aparece quando o utilizador clica numa viagem da tela “Find Rides”,mostrando assim os detalhes da boleia onde são exibidas informações como ponto de partida, destino, data e outras preferências, como se animais ou bagagem são permitidos. Também há um mapa que aparece caso o utilizador marque a opção "Need for a pick up?". Além disso, existe um botão "Pedir viagem" que, ao ser clicado, faz o pedido para se ser um passageiro dessa mesma viagem.
-
-
-
- *11. Ride’s History*
-
-
-A página de “Ride’s History” permite ao utilizador procurar viagens ao filtrar a data. A seleção de data é feita com um DatePickerDialog e as viagens são filtradas de acordo com a data escolhida. As informações das viagens são exibidas em cards, incluindo detalhes como origem, destino, horários e assentos disponíveis. Caso não haja viagens disponíveis, é exibida uma mensagem. O layout é responsivo, permitindo rolagem e centralização de conteúdo.
-
-
- *12. Settings*
+ *14. Settings*
 
 
 A página “Settings” permite habilitar ou desabilitar notificações e alterar o idioma. A tela inclui um Switch para ativar as notificações e um botão para alterar o idioma, que abre um menu suspenso com as opções de "English" e "Português". Caso o idioma seja alterado, a configuração do sistema é atualizada e a tela é recarregada. 
+![Screenshot_8](https://github.com/user-attachments/assets/6dd8e0b5-562f-42ec-99a7-dc92735f9958)
+
+ 
+
 
 
 
@@ -458,6 +483,7 @@ Arquivos de Traduções: Para cada idioma suportado, existem arquivos strings.xm
 - [Github](https://github.com/JoaoGuerra16/TrabalhoCMU/tree/Development)
 
 - [Figma](https://www.figma.com/design/t9xMMqOKHjk6f8mRX2dvA9/CMU?node-id=0-1&node-type=canvas&t=O8eutpKQ0Pmau9aY-0)
+
 
 
 
